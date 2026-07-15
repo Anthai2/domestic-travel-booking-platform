@@ -8,6 +8,7 @@ import morgan from "morgan";
 import routes from "./routes/index.js";
 import notFoundMiddleware from "./middlewares/notFound.middleware.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
+import path from "path";
 
 const app = express();
 
@@ -22,6 +23,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api", routes);
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
+
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
