@@ -3,7 +3,7 @@ import path from "path";
 import fs from "fs";
 import ApiError from "../utils/ApiError.js";
 
-const uploadDir = path.join(process.cwd(), "uploads");
+const uploadDir = path.join(process.cwd(), "uploads", "images");
 
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });

@@ -30,8 +30,9 @@ export const createAccommodationSchema = Joi.object({
     "number.min": "Price per night must be greater than or equal to 0",
     "any.required": "Price per night is required",
   }),
-  images: Joi.array().items(Joi.string().uri()).optional().messages({
-    "string.uri": "Each image must be a valid URL",
+  images: Joi.array().items(Joi.string().min(1)).optional().messages({
+    "string.base": "Each image must be a valid string path",
+    "string.empty": "Image path must not be empty",
   }),
   status: Joi.string().valid("available", "unavailable").optional().messages({
     "any.only": "Status must be either available or unavailable",
@@ -54,8 +55,9 @@ export const updateAccommodationSchema = Joi.object({
     "number.base": "Price per night must be a number",
     "number.min": "Price per night must be greater than or equal to 0",
   }),
-  images: Joi.array().items(Joi.string().uri()).optional().messages({
-    "string.uri": "Each image must be a valid URL",
+  images: Joi.array().items(Joi.string().min(1)).optional().messages({
+    "string.base": "Each image must be a valid string path",
+    "string.empty": "Image path must not be empty",
   }),
   status: Joi.string().valid("available", "unavailable").optional().messages({
     "any.only": "Status must be either available or unavailable",

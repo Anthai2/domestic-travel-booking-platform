@@ -1,4 +1,4 @@
-import  ApiError  from "../../utils/ApiError.js";
+import ApiError from "../../utils/ApiError.js";
 import { sendSuccess } from "../../utils/response.js";
 
 export const uploadSingleFile = async (req, res, next) => {
@@ -15,7 +15,7 @@ export const uploadSingleFile = async (req, res, next) => {
           originalName: req.file.originalname,
           mimeType: req.file.mimetype,
           size: req.file.size,
-          path: `/uploads/${req.file.filename}`,
+          path: `/uploads/images/${req.file.filename}`,
         },
       },
     });

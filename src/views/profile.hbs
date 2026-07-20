@@ -1,0 +1,25 @@
+<section class="card">
+  <h1>Profile Demo</h1>
+  <p>Login first so token is stored in localStorage.</p>
+
+  <div class="actions">
+    <button id="loadProfileBtn" class="btn" type="button">Load Profile</button>
+  </div>
+
+  <form id="profileForm" class="form">
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" placeholder="Full name" />
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" placeholder="Phone" />
+
+    <label for="avatar">Avatar Path</label>
+    <input type="text" id="avatar" placeholder="/uploads/your-file.webp" />
+
+    <button type="submit" class="btn">Update Profile</button>
+  </form>
+
+  <pre id="profileResult" class="result-box"></pre>
+</section>
+
+<script src="/js/profile.js"></script>
