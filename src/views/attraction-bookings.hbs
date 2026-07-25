@@ -1,0 +1,31 @@
+<section class="card">
+  <h1>Attraction Bookings Demo</h1>
+
+  <form id="attractionBookingForm" class="form">
+    <label>Attraction ID</label>
+    <input type="text" id="attractionId" />
+
+    <label>Use Date</label>
+    <input type="date" id="useDate" required />
+
+    <label>Quantity</label>
+    <input type="number" id="quantity" min="1" required />
+
+    <label>Note</label>
+    <input type="text" id="note" />
+
+    <button type="button" class="btn secondary" id="useAttractionIdBtn">Use Last
+      Attraction ID</button>
+    <button type="submit" class="btn">Create Attraction Booking</button>
+  </form>
+
+  <div class="actions">
+    <button id="loadAttractionBookingsBtn" class="btn">Load My Attraction
+      Bookings</button>
+  </div>
+
+  <pre id="attractionBookingResult" class="result-box"></pre>
+  <div id="attractionBookingList" class="grid"></div>
+</section>
+
+<script src="/js/attraction-bookings.js"></script>

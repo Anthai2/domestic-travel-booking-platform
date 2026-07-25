@@ -1,5 +1,21 @@
 const loginForm = document.getElementById("loginForm");
 const loginResult = document.getElementById("loginResult");
+const fillProviderBtn = document.getElementById("fillProviderBtn");
+const fillCustomerBtn = document.getElementById("fillCustomerBtn");
+
+if (fillProviderBtn) {
+  fillProviderBtn.addEventListener("click", () => {
+    document.getElementById("email").value = "provider@example.com";
+    document.getElementById("password").value = "123456";
+  });
+}
+
+if (fillCustomerBtn) {
+  fillCustomerBtn.addEventListener("click", () => {
+    document.getElementById("email").value = "customer@example.com";
+    document.getElementById("password").value = "123456";
+  });
+}
 
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -20,6 +36,11 @@ loginForm.addEventListener("submit", async (e) => {
 
     if (result?.data?.auth?.accessToken) {
       localStorage.setItem("accessToken", result.data.auth.accessToken);
+      localStorage.setItem(
+        "currentUser",
+        JSON.stringify(result?.data?.auth?.user || null),
+      );
+      localStorage.setItem("currentRole", result?.data?.auth?.user?.role || "");
     }
 
     loginResult.textContent = JSON.stringify(result, null, 2);

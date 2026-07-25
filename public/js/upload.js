@@ -1,6 +1,33 @@
 const uploadForm = document.getElementById("uploadForm");
 const uploadResult = document.getElementById("uploadResult");
 const preview = document.getElementById("preview");
+const copyUploadPathBtn = document.getElementById("copyUploadPathBtn");
+const saveUploadPathBtn = document.getElementById("saveUploadPathBtn");
+let latestPath = "";
+
+if (copyUploadPathBtn) {
+  copyUploadPathBtn.addEventListener("click", async () => {
+    if (!latestPath) {
+      uploadResult.textContent = "No uploaded image path available yet.";
+      return;
+    }
+
+    await navigator.clipboard.writeText(latestPath);
+    uploadResult.textContent = `Copied path: ${latestPath}`;
+  });
+}
+
+if (saveUploadPathBtn) {
+  saveUploadPathBtn.addEventListener("click", () => {
+    if (!latestPath) {
+      uploadResult.textContent = "No uploaded image path available yet.";
+      return;
+    }
+
+    localStorage.setItem("latestImagePath", latestPath);
+    uploadResult.textContent = `Saved latest image path: ${latestPath}`;
+  });
+}
 
 uploadForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -35,7 +62,9 @@ uploadForm.addEventListener("submit", async (e) => {
 
     const path = result?.data?.file?.path;
     if (path) {
+      latestPath = path;
       localStorage.setItem("avatarPath", path);
+      localStorage.setItem("latestImagePath", path);
       preview.innerHTML = `<img src="${path}" alt="Uploaded image" />`;
     }
   } catch (error) {

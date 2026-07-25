@@ -1,0 +1,33 @@
+<section class="card">
+  <h1>Bookings Demo</h1>
+
+  <form id="bookingForm" class="form">
+    <label>Room Type ID</label>
+    <input type="text" id="roomTypeId" />
+
+    <label>Check In</label>
+    <input type="date" id="checkIn" required />
+
+    <label>Check Out</label>
+    <input type="date" id="checkOut" required />
+
+    <label>Guests</label>
+    <input type="number" id="guests" min="1" required />
+
+    <label>Note</label>
+    <input type="text" id="note" />
+
+    <button type="button" class="btn secondary" id="useRoomTypeIdBtn">Use Last
+      RoomType ID</button>
+    <button type="submit" class="btn">Create Booking</button>
+  </form>
+
+  <div class="actions">
+    <button id="loadBookingsBtn" class="btn">Load My Bookings</button>
+  </div>
+
+  <pre id="bookingResult" class="result-box"></pre>
+  <div id="bookingList" class="grid"></div>
+</section>
+
+<script src="/js/bookings.js"></script>

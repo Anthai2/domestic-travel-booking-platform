@@ -1,5 +1,13 @@
-<section class="card">
-  <h1>Login Demo</h1>
+<section class="auth-copy-block">
+  <p class="eyebrow">Welcome back</p>
+  <h1>Sign in to continue<span class="accent-dot">.</span></h1>
+  <p>
+    Use this page to store an access token in localStorage and unlock all demo
+    flows.
+  </p>
+</section>
+
+<section class="card auth-card">
   <form id="loginForm" class="form">
     <label for="email">Email</label>
     <input type="email" id="email" placeholder="Enter email" required />
@@ -14,6 +22,11 @@
 
     <button type="submit" class="btn">Login</button>
   </form>
+
+  <div class="actions">
+    <button class="btn secondary" id="fillProviderBtn" type="button">Use Provider Demo</button>
+    <button class="btn secondary" id="fillCustomerBtn" type="button">Use Customer Demo</button>
+  </div>
 
   <pre id="loginResult" class="result-box"></pre>
 </section>

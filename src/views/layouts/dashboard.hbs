@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="dashboard-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-dot"></span>
+          <div>
+            <strong>Travellie</strong>
+            <small>Travel Agency Dashboard</small>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/">Dashboard</a>
+          <a href="/register-demo">Register</a>
+          <a href="/login-demo">Login</a>
+          <a href="/upload-demo">Upload</a>
+          <a href="/profile-demo">Profile</a>
+          <a href="/accommodations-demo">Accommodations</a>
+          <a href="/room-types-demo">Room Types</a>
+          <a href="/bookings-demo">Bookings</a>
+          <a href="/attractions-demo">Attractions</a>
+          <a href="/attraction-bookings-demo">Attraction Bookings</a>
+          <a href="/reviews-demo">Reviews</a>
+        </nav>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Travel Agency Dashboard</p>
+            <h1>{{title}}</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <input
+              class="topbar-search"
+              type="text"
+              placeholder="Search anything"
+              disabled
+            />
+            <button class="btn secondary" id="logoutBtn" type="button">
+              Logout
+            </button>
+          </div>
+        </header>
+
+        <main class="dashboard-content">
+          {{{body}}}
+        </main>
+      </div>
+    </div>
+
+    <script src="/js/dashboard-common.js"></script>
+  </body>
+</html>
