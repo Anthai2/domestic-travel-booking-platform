@@ -1,0 +1,38 @@
+<section class="card">
+  <h1>Reviews Demo</h1>
+
+  <form id="reviewForm" class="form">
+    <label>Target Type</label>
+    <select id="targetType">
+      <option value="accommodation">Accommodation</option>
+      <option value="attraction">Attraction</option>
+    </select>
+
+    <label>Target ID</label>
+    <input type="text" id="targetId" />
+
+    <label>Booking Type</label>
+    <select id="bookingType">
+      <option value="room">Room</option>
+      <option value="attraction">Attraction</option>
+    </select>
+
+    <label>Booking ID</label>
+    <input type="text" id="bookingId" />
+
+    <label>Rating</label>
+    <input type="number" id="rating" min="1" max="5" required />
+
+    <label>Comment</label>
+    <input type="text" id="comment" />
+
+  </form>
+
+  <div class="actions">
+    <button type="submit" class="btn">Create Review</button>
+    <button id="loadReviewsBtn" class="btn">Load Reviews</button>
+  </div>
+  <div id="reviewList" class="grid"></div>
+</section>
+
+<script src="/js/reviews.js"></script>

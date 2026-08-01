@@ -1,0 +1,43 @@
+<section class="auth-copy-block">
+  <p class="eyebrow">Start for free</p>
+  <h1>Create new account<span class="accent-dot">.</span></h1>
+  <p>
+    Already a member?
+    <a href="/login-demo">Log In</a>
+  </p>
+</section>
+
+<section class="card auth-card">
+  <form id="registerForm" class="form">
+    <div class="split-grid">
+      <div>
+        <label>Full Name</label>
+        <input type="text" id="fullName" required />
+      </div>
+
+      <div>
+        <label>Username</label>
+        <input type="text" id="username" required />
+      </div>
+
+      <div>
+        <label>Role</label>
+        <select id="role">
+          <option value="customer">Customer</option>
+          <option value="provider">Provider</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </div>
+    <label>Email</label>
+    <input type="email" id="email" required />
+
+    <label>Password</label>
+    <input type="password" id="password" required />
+
+    <button type="submit" class="btn">Create account</button>
+  </form>
+
+</section>
+
+<script src="/js/register.js"></script>

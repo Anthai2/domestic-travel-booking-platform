@@ -1,0 +1,37 @@
+<section class="card">
+  <h1>Profile</h1>
+  <p>Manage your account information.</p>
+
+  <div class="profile-preview">
+    <div class="avatar-shell">
+      <img
+        id="profileAvatarPreview"
+        src="https://via.placeholder.com/120x120?text=Avatar"
+        alt="Profile avatar"
+      />
+    </div>
+
+    <div>
+      <h3 id="profileNamePreview">Guest User</h3>
+      <p id="profileRolePreview">No role</p>
+    </div>
+  </div>
+
+  <form id="profileForm" class="form">
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" placeholder="Full name" />
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" placeholder="Phone" />
+
+    <label for="role">Role</label>
+    <input type="text" id="role" placeholder="Role" readonly />
+
+    <label for="avatar">Avatar Path</label>
+    <input type="text" id="avatar" placeholder="/uploads/your-file.webp" />
+
+    <button type="submit" class="btn">Update Profile</button>
+  </form>
+</section>
+
+<script src="/js/profile.js"></script>
