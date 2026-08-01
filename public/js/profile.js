@@ -1,12 +1,14 @@
-const loadProfileBtn = document.getElementById("loadProfileBtn");
 const profileForm = document.getElementById("profileForm");
 const profileResult = document.getElementById("profileResult");
+const profileAvatarPreview = document.getElementById("profileAvatarPreview");
+const profileNamePreview = document.getElementById("profileNamePreview");
+const profileRolePreview = document.getElementById("profileRolePreview");
 
-loadProfileBtn.addEventListener("click", async () => {
+const loadProfile = async () => {
   const token = localStorage.getItem("accessToken");
 
   if (!token) {
-    profileResult.textContent = "Please login first";
+    if (profileResult) profileResult.textContent = "Please login first";
     return;
   }
 
@@ -18,18 +20,40 @@ loadProfileBtn.addEventListener("click", async () => {
     });
 
     const result = await response.json();
-    profileResult.textContent = JSON.stringify(result, null, 2);
+    if (profileResult) {
+      profileResult.textContent = JSON.stringify(result, null, 2);
+    }
 
     const user = result?.data?.user;
     if (user) {
       document.getElementById("fullName").value = user.fullName || "";
       document.getElementById("phone").value = user.phone || "";
+      document.getElementById("role").value = user.role || "";
       document.getElementById("avatar").value =
-        user.avatar || localStorage.getItem("avatarPath") || "";
+        user.avatar || localStorage.getItem("latestImagePath") || "";
+
+      if (profileAvatarPreview) {
+        profileAvatarPreview.src =
+          user.avatar ||
+          localStorage.getItem("latestImagePath") ||
+          "https://via.placeholder.com/120x120?text=Avatar";
+      }
+
+      if (profileNamePreview) {
+        profileNamePreview.textContent = user.fullName || "Guest User";
+      }
+
+      if (profileRolePreview) {
+        profileRolePreview.textContent = user.role || "No role";
+      }
     }
   } catch (error) {
-    profileResult.textContent = error.message;
+    if (profileResult) profileResult.textContent = error.message;
   }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadProfile();
 });
 
 profileForm.addEventListener("submit", async (e) => {
@@ -38,7 +62,7 @@ profileForm.addEventListener("submit", async (e) => {
   const token = localStorage.getItem("accessToken");
 
   if (!token) {
-    profileResult.textContent = "Please login first";
+    if (profileResult) profileResult.textContent = "Please login first";
     return;
   }
 
@@ -59,8 +83,12 @@ profileForm.addEventListener("submit", async (e) => {
     });
 
     const result = await response.json();
-    profileResult.textContent = JSON.stringify(result, null, 2);
+    if (profileResult) {
+      profileResult.textContent = JSON.stringify(result, null, 2);
+    }
+
+    await loadProfile();
   } catch (error) {
-    profileResult.textContent = error.message;
+    if (profileResult) profileResult.textContent = error.message;
   }
 });

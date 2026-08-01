@@ -6,7 +6,7 @@ const setupViewEngine = (app) => {
     "hbs",
     engine({
       extname: ".hbs",
-      defaultLayout: "main",
+      defaultLayout: false,
       layoutsDir: path.join(process.cwd(), "src/views/layouts"),
     }),
   );

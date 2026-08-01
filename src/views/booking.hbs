@@ -1,5 +1,6 @@
 <section class="card">
-  <h1>Bookings Demo</h1>
+  <h1>Bookings</h1>
+  <p>Customers can create bookings. Admin can update booking status.</p>
 
   <form id="bookingForm" class="form">
     <label>Room Type ID</label>
@@ -26,8 +27,29 @@
     <button id="loadBookingsBtn" class="btn">Load My Bookings</button>
   </div>
 
-  <pre id="bookingResult" class="result-box"></pre>
+  <section class="card booking-status-panel" id="bookingStatusPanel">
+    <h3>Update Booking Status</h3>
+    <p class="helper-text">Admin only. Use this to move a booking from pending to confirmed or completed.</p>
+
+    <form id="bookingStatusForm" class="form">
+      <label for="statusBookingId">Booking ID</label>
+      <input type="text" id="statusBookingId" placeholder="Booking ID" />
+
+      <label for="bookingStatus">Status</label>
+      <select id="bookingStatus">
+        <option value="confirmed">Confirmed</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+
+      <button type="button" class="btn secondary" id="useLastBookingIdBtn">
+        Use Last Booking ID
+      </button>
+      <button type="submit" class="btn">Update Status</button>
+    </form>
+  </section>
+
   <div id="bookingList" class="grid"></div>
 </section>
 
-<script src="/js/bookings.js"></script>
+<script src="/js/booking.js"></script>

@@ -1,9 +1,20 @@
 <section class="card">
-  <h1>Profile Demo</h1>
-  <p>Login first so token is stored in localStorage.</p>
+  <h1>Profile</h1>
+  <p>Manage your account information.</p>
 
-  <div class="actions">
-    <button id="loadProfileBtn" class="btn" type="button">Load Profile</button>
+  <div class="profile-preview">
+    <div class="avatar-shell">
+      <img
+        id="profileAvatarPreview"
+        src="https://via.placeholder.com/120x120?text=Avatar"
+        alt="Profile avatar"
+      />
+    </div>
+
+    <div>
+      <h3 id="profileNamePreview">Guest User</h3>
+      <p id="profileRolePreview">No role</p>
+    </div>
   </div>
 
   <form id="profileForm" class="form">
@@ -13,13 +24,14 @@
     <label for="phone">Phone</label>
     <input type="text" id="phone" placeholder="Phone" />
 
+    <label for="role">Role</label>
+    <input type="text" id="role" placeholder="Role" readonly />
+
     <label for="avatar">Avatar Path</label>
     <input type="text" id="avatar" placeholder="/uploads/your-file.webp" />
 
     <button type="submit" class="btn">Update Profile</button>
   </form>
-
-  <pre id="profileResult" class="result-box"></pre>
 </section>
 
 <script src="/js/profile.js"></script>

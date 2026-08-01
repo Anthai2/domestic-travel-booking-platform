@@ -45,7 +45,7 @@ const roomTypeSchema = new mongoose.Schema(
     },
     provider: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Provider",
+      ref: "User",
       required: [true, "Provider reference is required"],
     },
     isActive: {

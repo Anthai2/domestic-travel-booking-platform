@@ -22,9 +22,10 @@ export const updateProfile = async (currentUser, payload) => {
     if (payload[key] !== undefined) {
       user[key] = payload[key];
     }
-    await user.save();
-    return user;
   }
+
+  await user.save();
+  return user;
 };
 
 export const getUsers = async (queryParams) => {
@@ -46,7 +47,7 @@ export const getUsers = async (queryParams) => {
   if (search) {
     filter.$or = [
       { fullName: { $regex: search, $options: "i" } },
-      { email: { $regex: search, $options: "i" } },
+      { username: { $regex: search, $options: "i" } },
       { phone: { $regex: search, $options: "i" } },
     ];
   }

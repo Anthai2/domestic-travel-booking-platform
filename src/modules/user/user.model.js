@@ -9,6 +9,14 @@ const userSchema = new mongoose.Schema(
       minlength: [3, "Full name must be at least 3 characters long"],
       maxlength: [50, "Full name must be at most 50 characters long"],
     },
+    username: {
+      type: String,
+      required: [true, "Username is required"],
+      unique: true,
+      trim: true,
+      minlength: [3, "Username must be at least 3 characters long"],
+      maxlength: [30, "Username must be at most 30 characters long"],
+    },
     email: {
       type: String,
       required: [true, "Email is required"],
@@ -16,6 +24,18 @@ const userSchema = new mongoose.Schema(
       match: [/\S+@\S+\.\S+/, "Email is invalid"],
       lowercase: true,
       trim: true,
+    },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
+    emailOtp: {
+      type: String,
+      default: "",
+    },
+    emailOtpExpiresAt: {
+      type: Date,
+      default: null,
     },
     password: {
       type: String,

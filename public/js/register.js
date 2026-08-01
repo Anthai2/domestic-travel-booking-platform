@@ -6,6 +6,7 @@ registerForm.addEventListener("submit", async (e) => {
 
   const payload = {
     fullName: document.getElementById("fullName").value,
+    username: document.getElementById("username").value,
     email: document.getElementById("email").value,
     password: document.getElementById("password").value,
     role: document.getElementById("role").value,

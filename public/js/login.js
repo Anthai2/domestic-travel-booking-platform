@@ -5,14 +5,14 @@ const fillCustomerBtn = document.getElementById("fillCustomerBtn");
 
 if (fillProviderBtn) {
   fillProviderBtn.addEventListener("click", () => {
-    document.getElementById("email").value = "provider@example.com";
+    document.getElementById("username").value = "provider123";
     document.getElementById("password").value = "123456";
   });
 }
 
 if (fillCustomerBtn) {
   fillCustomerBtn.addEventListener("click", () => {
-    document.getElementById("email").value = "customer@example.com";
+    document.getElementById("username").value = "customer123";
     document.getElementById("password").value = "123456";
   });
 }
@@ -20,7 +20,7 @@ if (fillCustomerBtn) {
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const email = document.getElementById("email").value;
+  const username = document.getElementById("username").value;
   const password = document.getElementById("password").value;
 
   try {
@@ -29,7 +29,7 @@ loginForm.addEventListener("submit", async (e) => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ username, password }),
     });
 
     const result = await response.json();
@@ -41,6 +41,21 @@ loginForm.addEventListener("submit", async (e) => {
         JSON.stringify(result?.data?.auth?.user || null),
       );
       localStorage.setItem("currentRole", result?.data?.auth?.user?.role || "");
+
+      const role = result?.data?.auth?.user?.role;
+
+      if (role === "admin" || role === "provider") {
+        window.location.href = "/accommodations-demo";
+        return;
+      }
+
+      if (role === "customer") {
+        window.location.href = "/bookings-demo";
+        return;
+      }
+
+      window.location.href = "/";
+      return;
     }
 
     loginResult.textContent = JSON.stringify(result, null, 2);

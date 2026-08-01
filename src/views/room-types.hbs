@@ -1,50 +1,56 @@
 <section class="card">
-  <h1>Room Types Demo</h1>
-
-  <form id="roomTypeForm" class="form">
-    <label>Name</label>
-    <input type="text" id="name" required />
-
-    <label>Description</label>
-    <input type="text" id="description" />
-
-    <label>Price Per Night</label>
-    <input type="number" id="pricePerNight" required />
-
-    <label>Capacity</label>
-    <input type="number" id="capacity" required />
-
-    <label>Quantity</label>
-    <input type="number" id="quantity" required />
-
-    <label>Images (comma separated)</label>
-    <input
-      type="text"
-      id="images"
-      placeholder="/uploads/images/a.webp,/uploads/images/b.webp"
-    />
-
-    <label>Amenities (comma separated)</label>
-    <input type="text" id="amenities" placeholder="wifi,tv,air-conditioner" />
-
-    <label>Accommodation ID</label>
-    <input
-      type="text"
-      id="accommodation"
-      placeholder="MongoDB accommodation id"
-    />
-
-    <button type="button" class="btn secondary" id="useAccommodationIdBtn">Use
-      Last Accommodation ID</button>
-    <button type="submit" class="btn">Create Room Type</button>
-  </form>
-
+  <h1>Room Types</h1>
   <div class="actions">
-    <button id="loadRoomTypesBtn" class="btn">Load Room Types</button>
+    <button type="button" class="btn" id="openRoomTypeModalBtn">Add Room Type</button>
   </div>
 
-  <pre id="roomTypeResult" class="result-box"></pre>
+  <p class="helper-text">Room types will be loaded automatically when you open this page.</p>
   <div id="roomTypeList" class="grid"></div>
 </section>
 
-<script src="/js/room-types.js"></script>
+<div class="modal-backdrop" id="roomTypeModalBackdrop">
+  <div class="card modal-card">
+    <div class="notification-panel-header">
+      <h3 id="roomTypeModalTitle">Create Room Type</h3>
+      <button type="button" class="btn secondary btn-sm" id="closeRoomTypeModalBtn">Close</button>
+    </div>
+
+    <form id="roomTypeForm" class="form">
+      <label>Name</label>
+      <input type="text" id="name" required />
+
+      <label>Description</label>
+      <input type="text" id="description" />
+
+      <label>Price Per Night</label>
+      <input type="number" id="pricePerNight" required />
+
+      <label>Capacity</label>
+      <input type="number" id="capacity" required />
+
+      <label>Quantity</label>
+      <input type="number" id="quantity" required />
+
+      <label>Images (comma separated)</label>
+      <input
+        type="text"
+        id="images"
+        placeholder="/uploads/images/a.webp,/uploads/images/b.webp"
+      />
+
+      <label>Amenities (comma separated)</label>
+      <input type="text" id="amenities" placeholder="wifi,tv,air-conditioner" />
+
+      <label>Accommodation</label>
+      <select id="accommodationSelect">
+        <option value="">Loading accommodations...</option>
+      </select>
+
+      <input type="hidden" id="accommodation" />
+
+      <button type="submit" class="btn">Create Room Type</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/room-types.js?v=20260729-1448"></script>

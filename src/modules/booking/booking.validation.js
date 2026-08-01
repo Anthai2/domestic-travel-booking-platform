@@ -7,3 +7,9 @@ export const createBookingSchema = Joi.object({
   guests: Joi.number().integer().min(1).required(),
   note: Joi.string().allow("", null).optional(),
 });
+
+export const updateBookingStatusSchema = Joi.object({
+  bookingStatus: Joi.string()
+    .valid("confirmed", "completed", "cancelled")
+    .required(),
+});

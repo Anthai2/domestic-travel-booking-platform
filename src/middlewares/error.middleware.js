@@ -1,7 +1,7 @@
 import multer from "multer";
 import { sendError } from "../utils/response.js";
 
-const errorMiddleware = (err, req, res, next) => {
+const errorMiddleware = (err, req, res) => {
   if (err instanceof multer.MulterError) {
     if (err.code === "LIMIT_FILE_SIZE") {
       return sendError(res, {

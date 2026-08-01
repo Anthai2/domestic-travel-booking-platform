@@ -1,6 +1,7 @@
 import Booking from "./booking.model.js";
 import RoomType from "../roomType/roomType.model.js";
 import ApiError from "../../utils/ApiError.js";
+import { getIO } from "../../config/socket.js";
 
 const calculateNights = (checkIn, checkOut) => {
   const msPerDay = 1000 * 60 * 60 * 24;
@@ -51,7 +52,19 @@ export const createBooking = async (payload, currentUser) => {
     bookingStatus: "pending",
     note: note || "",
   });
-
+  try {
+    const io = getIO();
+    io.emit("booking:new", {
+      type: "room-booking",
+      bookingId: booking._id,
+      status: booking.bookingStatus,
+      userId: booking.user,
+      roomTypeId: booking.roomType,
+      accommodationId: booking.accommodation,
+    });
+  } catch (error) {
+    console.error("Emit booking:new failed:", error.message);
+  }
   return booking;
 };
 
@@ -133,6 +146,74 @@ export const cancelBooking = async (id, currentUser) => {
 
   booking.bookingStatus = "cancelled";
   await booking.save();
+
+  try {
+    const io = getIO();
+    io.emit("booking:cancelled", {
+      type: "room-booking",
+      bookingId: booking._id,
+      status: booking.bookingStatus,
+      userId: booking.user,
+    });
+  } catch (error) {
+    console.error("Emit booking:cancelled failed:", error.message);
+  }
+
+  return booking;
+};
+
+export const updateBookingStatus = async (id, payload, currentUser) => {
+  const { bookingStatus } = payload;
+
+  const booking = await Booking.findById(id);
+
+  if (!booking) {
+    throw new ApiError(404, "Booking not found");
+  }
+
+  const isAdmin = currentUser.role === "admin";
+  if (!isAdmin) {
+    throw new ApiError(403, "You are not authorized to update booking status");
+  }
+
+  if (booking.bookingStatus === "cancelled") {
+    throw new ApiError(400, "Cancelled booking cannot be updated");
+  }
+
+  if (booking.bookingStatus === "completed") {
+    throw new ApiError(400, "Completed booking cannot be updated");
+  }
+
+  const allowedTransitions = {
+    pending: ["confirmed", "cancelled"],
+    confirmed: ["completed", "cancelled"],
+  };
+
+  const nextStatuses = allowedTransitions[booking.bookingStatus] || [];
+
+  if (!nextStatuses.includes(bookingStatus)) {
+    throw new ApiError(
+      400,
+      `Cannot change booking status from ${booking.bookingStatus} to ${bookingStatus}`,
+    );
+  }
+
+  booking.bookingStatus = bookingStatus;
+  await booking.save();
+
+  try {
+    const io = getIO();
+    io.emit("booking:updated", {
+      type: "room-booking",
+      bookingId: booking._id,
+      status: booking.bookingStatus,
+      userId: booking.user,
+      accommodationId: booking.accommodation,
+      roomTypeId: booking.roomType,
+    });
+  } catch (error) {
+    console.error("Emit booking:updated failed:", error.message);
+  }
 
   return booking;
 };

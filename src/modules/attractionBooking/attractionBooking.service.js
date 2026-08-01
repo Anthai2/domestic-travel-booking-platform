@@ -1,6 +1,7 @@
 import Attraction from "../attraction/attraction.model.js";
 import AttractionBooking from "./attractionBooking.model.js";
 import ApiError from "../../utils/ApiError.js";
+import { getIO } from "../../config/socket.js";
 
 export const createAttractionBooking = async (payload, currentUser) => {
   const { attractionId, useDate, quantity, note } = payload;
@@ -55,6 +56,19 @@ export const createAttractionBooking = async (payload, currentUser) => {
     bookingStatus: "pending",
     note: note || "",
   });
+
+  try {
+    const io = getIO();
+    io.emit("attraction-booking:new", {
+      type: "attraction-booking",
+      bookingId: booking._id,
+      status: booking.bookingStatus,
+      userId: booking.user,
+      attractionId: booking.attraction,
+    });
+  } catch (error) {
+    console.error("Emit attraction-booking:new failed:", error.message);
+  }
 
   return booking;
 };
@@ -134,6 +148,18 @@ export const cancelAttractionBooking = async (id, currentUser) => {
 
   booking.bookingStatus = "cancelled";
   await booking.save();
+  try {
+    const io = getIO();
+    io.emit("attraction-booking:cancelled", {
+      type: "attraction-booking",
+      bookingId: booking._id,
+      status: booking.bookingStatus,
+      userId: booking.user,
+      attractionId: booking.attraction,
+    });
+  } catch (error) {
+    console.error("Emit attraction-booking:cancelled failed:", error.message);
+  }
 
   return booking;
 };
