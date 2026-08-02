@@ -23,17 +23,15 @@
     <button type="submit" class="btn">Create Booking</button>
   </form>
 
-  <div class="actions">
-    <button id="loadBookingsBtn" class="btn">Load My Bookings</button>
-  </div>
-
   <section class="card booking-status-panel" id="bookingStatusPanel">
     <h3>Update Booking Status</h3>
-    <p class="helper-text">Admin only. Use this to move a booking from pending to confirmed or completed.</p>
+    <p class="helper-text">Admin/provider can update booking status directly from the booking cards. The selected booking ID will be filled automatically.</p>
 
     <form id="bookingStatusForm" class="form">
-      <label for="statusBookingId">Booking ID</label>
-      <input type="text" id="statusBookingId" placeholder="Booking ID" />
+      <label for="statusBookingId">Selected Booking ID</label>
+      <select id="statusBookingId">
+        <option value="">Select booking</option>
+      </select>
 
       <label for="bookingStatus">Status</label>
       <select id="bookingStatus">
@@ -42,9 +40,6 @@
         <option value="cancelled">Cancelled</option>
       </select>
 
-      <button type="button" class="btn secondary" id="useLastBookingIdBtn">
-        Use Last Booking ID
-      </button>
       <button type="submit" class="btn">Update Status</button>
     </form>
   </section>

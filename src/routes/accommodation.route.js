@@ -2,6 +2,7 @@ import express from "express";
 import {
   createAccommodationHandler,
   getAllAccommodationsHandler,
+  getManagedAccommodationsHandler,
   getAccommodationByIdHandler,
   updateAccommodationHandler,
   deleteAccommodationHandler,
@@ -18,6 +19,12 @@ const router = express.Router();
 
 // Public routes
 router.get("/", getAllAccommodationsHandler);
+router.get(
+  "/my-accommodations",
+  authMiddleware,
+  allowRoles("provider", "admin"),
+  getManagedAccommodationsHandler,
+);
 router.get("/:id", getAccommodationByIdHandler);
 
 // Chỉ provider/admin mới CUD

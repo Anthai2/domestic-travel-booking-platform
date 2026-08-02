@@ -8,6 +8,7 @@ import roomTypeRoutes from "./roomType.route.js";
 import attractionRoutes from "./attraction.route.js";
 import attractionBookingRoutes from "./attractionBooking.route.js";
 import reviewRoutes from "./review.route.js";
+import dashboardRoutes from "./dashboard.route.js";
 const router = express.Router();
 
 router.get("/health", (req, res) => {
@@ -23,5 +24,6 @@ router.use("/room-types", roomTypeRoutes);
 router.use("/attractions", attractionRoutes);
 router.use("/attraction-bookings", attractionBookingRoutes);
 router.use("/reviews", reviewRoutes);
+router.use("/dashboard", dashboardRoutes);
 
 export default router;

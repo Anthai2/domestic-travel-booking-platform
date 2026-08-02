@@ -6,6 +6,30 @@
   <div id="attractionList" class="grid"></div>
 </section>
 
+<div class="modal-backdrop" id="attractionBookingModalBackdrop">
+  <div class="card modal-card">
+    <div class="notification-panel-header">
+      <h3 id="attractionBookingModalTitle">Book Attraction</h3>
+      <button type="button" class="btn secondary btn-sm" id="closeAttractionBookingModalBtn">Close</button>
+    </div>
+
+    <form id="attractionBookingFormInline" class="form">
+      <input type="hidden" id="bookingAttractionId" />
+
+      <label>Use Date</label>
+      <input type="date" id="bookingUseDate" required />
+
+      <label>Quantity</label>
+      <input type="number" id="bookingAttractionQuantity" min="1" required />
+
+      <label>Note</label>
+      <input type="text" id="bookingAttractionNote" />
+
+      <button type="submit" class="btn">Book Attraction</button>
+    </form>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="attractionModalBackdrop">
   <div class="card modal-card">
     <div class="notification-panel-header">

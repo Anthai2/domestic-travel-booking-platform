@@ -68,6 +68,73 @@ export const getAttractions = async (queryParams) => {
   };
 };
 
+export const getManagedAttractions = async (currentUser, queryParams) => {
+  const {
+    page = 1,
+    limit = 10,
+    city,
+    province,
+    category,
+    search,
+    isActive,
+  } = queryParams;
+
+  const pageNumber = Math.max(Number(page) || 1, 1);
+  const limitNumber = Math.max(Number(limit) || 10, 1);
+  const skip = (pageNumber - 1) * limitNumber;
+
+  const filter = {};
+
+  if (currentUser.role === "provider") {
+    filter.provider = currentUser.userId;
+  }
+
+  if (city) filter.city = city;
+  if (province) filter.province = province;
+  if (category) filter.category = category;
+  if (isActive !== undefined) filter.isActive = isActive === "true";
+
+  if (search) {
+    filter.$or = [
+      { name: { $regex: search, $options: "i" } },
+      { description: { $regex: search, $options: "i" } },
+      { address: { $regex: search, $options: "i" } },
+    ];
+  }
+
+  const [items, total] = await Promise.all([
+    Attraction.find(filter)
+      .populate("provider", "fullName email")
+      .sort("-createdAt")
+      .skip(skip)
+      .limit(limitNumber),
+    Attraction.countDocuments(filter),
+  ]);
+
+  return {
+    items,
+    meta: {
+      page: pageNumber,
+      limit: limitNumber,
+      total,
+      totalPages: Math.ceil(total / limitNumber),
+    },
+  };
+};
+
+export const getAttractionById = async (id) => {
+  const attraction = await Attraction.findById(id).populate(
+    "provider",
+    "fullName email",
+  );
+
+  if (!attraction) {
+    throw new ApiError(404, "Attraction not found");
+  }
+
+  return attraction;
+};
+
 export const updateAttraction = async (id, payload, currentUser) => {
   const attraction = await Attraction.findById(id);
 

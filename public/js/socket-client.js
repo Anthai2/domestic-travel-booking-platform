@@ -49,12 +49,20 @@
     emitUiRealtimeEvent("realtime:booking:cancelled", payload);
   });
 
+  socket.on("booking:updated", (payload) => {
+    emitUiRealtimeEvent("realtime:booking:updated", payload);
+  });
+
   socket.on("attraction-booking:new", (payload) => {
     emitUiRealtimeEvent("realtime:attraction-booking:new", payload);
   });
 
   socket.on("attraction-booking:cancelled", (payload) => {
     emitUiRealtimeEvent("realtime:attraction-booking:cancelled", payload);
+  });
+
+  socket.on("attraction-booking:updated", (payload) => {
+    emitUiRealtimeEvent("realtime:attraction-booking:updated", payload);
   });
 
   window.travelSocket = socket;

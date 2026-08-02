@@ -1,13 +1,37 @@
 const attractionForm = document.getElementById("attractionForm");
 const attractionResult = document.getElementById("attractionResult");
 const attractionList = document.getElementById("attractionList");
-const openAttractionModalBtn = document.getElementById("openAttractionModalBtn");
-const closeAttractionModalBtn = document.getElementById("closeAttractionModalBtn");
-const attractionModalBackdrop = document.getElementById("attractionModalBackdrop");
+const openAttractionModalBtn = document.getElementById(
+  "openAttractionModalBtn",
+);
+const closeAttractionModalBtn = document.getElementById(
+  "closeAttractionModalBtn",
+);
+const attractionModalBackdrop = document.getElementById(
+  "attractionModalBackdrop",
+);
 const attractionModalTitle = document.getElementById("attractionModalTitle");
+const attractionBookingModalBackdrop = document.getElementById(
+  "attractionBookingModalBackdrop",
+);
+const closeAttractionBookingModalBtn = document.getElementById(
+  "closeAttractionBookingModalBtn",
+);
+const attractionBookingFormInline = document.getElementById(
+  "attractionBookingFormInline",
+);
+
+const parseResponse = async (response) => {
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result?.message || result?.error || "Request failed");
+  }
+  return result;
+};
 
 const currentRole = localStorage.getItem("currentRole");
 const canManageAttraction = ["admin", "provider"].includes(currentRole);
+const isCustomerView = currentRole === "customer";
 
 const setAttractionResult = (value) => {
   if (attractionResult) {
@@ -16,9 +40,10 @@ const setAttractionResult = (value) => {
 };
 
 const getAttractionCardHtml = (item) => {
-  const imageSrc = item.images?.[0] || "https://via.placeholder.com/300x160?text=No+Image";
+  const imageSrc =
+    item.images?.[0] || "https://via.placeholder.com/300x160?text=No+Image";
   return `
-    <div class="accommodation-card">
+    <div class="accommodation-card ${isCustomerView ? "clickable-attraction-card" : ""}" data-id="${item._id}" data-name="${item.name}">
       <img src="${imageSrc}" alt="${item.name}" />
       <h3>${item.name}</h3>
       <p><strong>ID:</strong> ${item._id}</p>
@@ -26,12 +51,20 @@ const getAttractionCardHtml = (item) => {
       <p><strong>Quantity:</strong> ${item.quantity}</p>
       <p><strong>City:</strong> ${item.city}</p>
       <p><strong>Province:</strong> ${item.province}</p>
-      ${canManageAttraction ? `
+      ${
+        canManageAttraction
+          ? `
         <div class="actions">
           <button class="btn secondary edit-attraction-btn" data-id="${item._id}">Edit</button>
           <button class="btn secondary delete-attraction-btn" data-id="${item._id}">Delete</button>
         </div>
-      ` : ""}
+      `
+          : `
+        <div class="actions">
+          <button class="btn secondary book-attraction-btn" data-id="${item._id}" data-name="${item.name}">Book Attraction</button>
+        </div>
+      `
+      }
     </div>
   `;
 };
@@ -50,18 +83,39 @@ const closeAttractionModal = () => {
   attractionModalBackdrop.classList.remove("open");
 };
 
+const openAttractionBookingModal = () => {
+  if (!attractionBookingModalBackdrop) return;
+  attractionBookingModalBackdrop.classList.add("open");
+};
+
+const closeAttractionBookingModal = () => {
+  if (!attractionBookingModalBackdrop) return;
+  attractionBookingModalBackdrop.classList.remove("open");
+};
+
 if (openAttractionModalBtn) {
-  openAttractionModalBtn.style.display = canManageAttraction ? "inline-block" : "none";
+  openAttractionModalBtn.style.display = canManageAttraction
+    ? "inline-block"
+    : "none";
   openAttractionModalBtn.addEventListener("click", () => {
     delete attractionForm.dataset.editId;
     attractionForm.reset();
-    attractionForm.querySelector('button[type="submit"]').textContent = "Create Attraction";
+    attractionForm.querySelector('button[type="submit"]').textContent =
+      "Create Attraction";
     openAttractionModal("create");
   });
 }
 
 if (closeAttractionModalBtn) {
-  closeAttractionModalBtn.addEventListener("click", () => closeAttractionModal());
+  closeAttractionModalBtn.addEventListener("click", () =>
+    closeAttractionModal(),
+  );
+}
+
+if (closeAttractionBookingModalBtn) {
+  closeAttractionBookingModalBtn.addEventListener("click", () => {
+    closeAttractionBookingModal();
+  });
 }
 
 const bindAttractionActions = () => {
@@ -69,7 +123,7 @@ const bindAttractionActions = () => {
     btn.addEventListener("click", async () => {
       const id = btn.dataset.id;
       const response = await fetch(`/api/attractions/${id}`);
-      const result = await response.json();
+      const result = await parseResponse(response);
       const item = result?.data?.attraction;
       if (!item) return;
 
@@ -85,7 +139,8 @@ const bindAttractionActions = () => {
       document.getElementById("openingHours").value = item.openingHours || "";
 
       attractionForm.dataset.editId = id;
-      attractionForm.querySelector('button[type="submit"]').textContent = "Update Attraction";
+      attractionForm.querySelector('button[type="submit"]').textContent =
+        "Update Attraction";
       openAttractionModal("edit");
     });
   });
@@ -96,27 +151,57 @@ const bindAttractionActions = () => {
       const token = localStorage.getItem("accessToken");
       if (!token) return;
 
-      const confirmed = window.confirm("Are you sure you want to delete this attraction?");
+      const confirmed = window.confirm(
+        "Are you sure you want to delete this attraction?",
+      );
       if (!confirmed) return;
 
-      await fetch(`/api/attractions/${id}`, {
+      const response = await fetch(`/api/attractions/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
 
+      await parseResponse(response);
+
       loadAttractions();
+    });
+  });
+
+  document.querySelectorAll(".book-attraction-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("bookingAttractionId").value = btn.dataset.id;
+      openAttractionBookingModal();
+    });
+  });
+
+  document.querySelectorAll(".clickable-attraction-card").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      const target = event.target.closest("button");
+      if (target) return;
+
+      document.getElementById("bookingAttractionId").value = card.dataset.id;
+      openAttractionBookingModal();
     });
   });
 };
 
 const loadAttractions = async () => {
   try {
-    const response = await fetch("/api/attractions?page=1&limit=10", {
+    const token = localStorage.getItem("accessToken");
+    const endpoint = canManageAttraction
+      ? "/api/attractions/my-attractions?page=1&limit=10"
+      : "/api/attractions?page=1&limit=10";
+    const headers = canManageAttraction && token
+      ? { Authorization: `Bearer ${token}` }
+      : undefined;
+
+    const response = await fetch(endpoint, {
       cache: "no-store",
+      headers,
     });
-    const result = await response.json();
+    const result = await parseResponse(response);
 
     setAttractionResult(JSON.stringify(result, null, 2));
 
@@ -163,16 +248,19 @@ attractionForm.addEventListener("submit", async (e) => {
 
   try {
     const editId = attractionForm.dataset.editId;
-    const response = await fetch(editId ? `/api/attractions/${editId}` : "/api/attractions", {
-      method: editId ? "PATCH" : "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
+    const response = await fetch(
+      editId ? `/api/attractions/${editId}` : "/api/attractions",
+      {
+        method: editId ? "PATCH" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
       },
-      body: JSON.stringify(payload),
-    });
+    );
 
-    const result = await response.json();
+    const result = await parseResponse(response);
     setAttractionResult(JSON.stringify(result, null, 2));
 
     const attractionId = result?.data?.attraction?._id;
@@ -182,7 +270,8 @@ attractionForm.addEventListener("submit", async (e) => {
 
     delete attractionForm.dataset.editId;
     attractionForm.reset();
-    attractionForm.querySelector('button[type="submit"]').textContent = "Create Attraction";
+    attractionForm.querySelector('button[type="submit"]').textContent =
+      "Create Attraction";
     closeAttractionModal();
     loadAttractions();
   } catch (error) {
@@ -193,3 +282,40 @@ attractionForm.addEventListener("submit", async (e) => {
 document.addEventListener("DOMContentLoaded", () => {
   loadAttractions();
 });
+
+if (attractionBookingFormInline) {
+  attractionBookingFormInline.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const token = localStorage.getItem("accessToken");
+    if (!token) {
+      setAttractionResult("Please login first");
+      return;
+    }
+
+    const payload = {
+      attractionId: document.getElementById("bookingAttractionId").value,
+      useDate: document.getElementById("bookingUseDate").value,
+      quantity: Number(document.getElementById("bookingAttractionQuantity").value),
+      note: document.getElementById("bookingAttractionNote").value,
+    };
+
+    try {
+      const response = await fetch("/api/attraction-bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await parseResponse(response);
+      setAttractionResult(JSON.stringify(result, null, 2));
+      attractionBookingFormInline.reset();
+      closeAttractionBookingModal();
+    } catch (error) {
+      setAttractionResult(error.message);
+    }
+  });
+}

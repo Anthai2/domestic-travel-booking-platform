@@ -16,7 +16,7 @@ const accommodationSchema = new mongoose.Schema(
       type: String,
       required: [true, "Description is required"],
       trim: true,
-      minlength: [10, "Description must be at least 10 characters long"],
+      minlength: [2, "Description must be at least 2 characters long"],
       maxlength: [200, "Description must be at most 200 characters long"],
     },
     address: {

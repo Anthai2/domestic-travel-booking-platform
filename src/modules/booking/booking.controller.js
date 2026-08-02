@@ -1,6 +1,7 @@
 import {
   createBooking,
   getMyBookings,
+  getAllBookings,
   getBookingById,
   cancelBooking,
   updateBookingStatus,
@@ -28,6 +29,21 @@ export const getMyBookingsHandler = async (req, res, next) => {
     return sendSuccess(res, {
       status: 200,
       message: "Get my bookings successfully",
+      data: { items: result.items },
+      meta: result.meta,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAllBookingsHandler = async (req, res, next) => {
+  try {
+    const result = await getAllBookings(req.user, req.query);
+
+    return sendSuccess(res, {
+      status: 200,
+      message: "Get bookings successfully",
       data: { items: result.items },
       meta: result.meta,
     });
@@ -66,7 +82,11 @@ export const cancelBookingHandler = async (req, res, next) => {
 
 export const updateBookingStatusHandler = async (req, res, next) => {
   try {
-    const booking = await updateBookingStatus(req.params.id, req.body, req.user);
+    const booking = await updateBookingStatus(
+      req.params.id,
+      req.body,
+      req.user,
+    );
 
     return sendSuccess(res, {
       status: 200,

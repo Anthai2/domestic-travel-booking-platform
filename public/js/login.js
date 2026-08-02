@@ -1,21 +1,5 @@
 const loginForm = document.getElementById("loginForm");
 const loginResult = document.getElementById("loginResult");
-const fillProviderBtn = document.getElementById("fillProviderBtn");
-const fillCustomerBtn = document.getElementById("fillCustomerBtn");
-
-if (fillProviderBtn) {
-  fillProviderBtn.addEventListener("click", () => {
-    document.getElementById("username").value = "provider123";
-    document.getElementById("password").value = "123456";
-  });
-}
-
-if (fillCustomerBtn) {
-  fillCustomerBtn.addEventListener("click", () => {
-    document.getElementById("username").value = "customer123";
-    document.getElementById("password").value = "123456";
-  });
-}
 
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -44,22 +28,30 @@ loginForm.addEventListener("submit", async (e) => {
 
       const role = result?.data?.auth?.user?.role;
 
-      if (role === "admin" || role === "provider") {
-        window.location.href = "/accommodations-demo";
+      if (role === "provider") {
+        window.location.href = "/dashboard-demo";
         return;
       }
 
       if (role === "customer") {
-        window.location.href = "/bookings-demo";
+        window.location.href = "/accommodations-demo";
         return;
       }
 
-      window.location.href = "/";
+      window.location.href = "/dashboard-demo";
       return;
     }
 
     loginResult.textContent = JSON.stringify(result, null, 2);
   } catch (error) {
     loginResult.textContent = error.message;
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const authMessage = localStorage.getItem("authRedirectMessage");
+  if (authMessage) {
+    loginResult.textContent = authMessage;
+    localStorage.removeItem("authRedirectMessage");
   }
 });

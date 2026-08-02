@@ -1,0 +1,33 @@
+<section class="card">
+  <h1>Manage Room Bookings</h1>
+  <p class="helper-text">Admin/provider can review bookings and update status
+    here.</p>
+
+  <section class="card booking-status-panel" id="bookingStatusPanel">
+    <h3>Update Booking Status</h3>
+    <p class="helper-text">Admin/provider can update booking status directly
+      from the booking cards. The selected booking ID will be filled
+      automatically.</p>
+
+    <form id="bookingStatusForm" class="form">
+      <label for="statusBookingId">Selected Booking ID</label>
+      <select id="statusBookingId">
+        <option value="">Select booking</option>
+      </select>
+
+      <label for="bookingStatus">Status</label>
+      <select id="bookingStatus">
+        <option value="confirmed">Confirmed</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+
+      <button type="submit" class="btn">Update Status</button>
+    </form>
+  </section>
+
+  <div id="bookingList" class="grid"></div>
+  <pre id="bookingResult"></pre>
+</section>
+
+<script src="/js/booking.js"></script>

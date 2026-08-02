@@ -8,6 +8,7 @@ import {
 } from "../modules/booking/booking.validation.js";
 import {
   createBookingHandler,
+  getAllBookingsHandler,
   getMyBookingsHandler,
   getBookingByIdHandler,
   cancelBookingHandler,
@@ -22,13 +23,19 @@ router.post(
   validate(createBookingSchema),
   createBookingHandler,
 );
+router.get(
+  "/",
+  authMiddleware,
+  allowRoles("admin", "provider"),
+  getAllBookingsHandler,
+);
 router.get("/my-bookings", authMiddleware, getMyBookingsHandler);
 router.get("/:id", authMiddleware, getBookingByIdHandler);
 router.patch("/:id/cancel", authMiddleware, cancelBookingHandler);
 router.patch(
   "/:id/status",
   authMiddleware,
-  allowRoles("admin"),
+  allowRoles("admin", "provider"),
   validate(updateBookingStatusSchema),
   updateBookingStatusHandler,
 );
