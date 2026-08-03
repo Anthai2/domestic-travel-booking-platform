@@ -3,6 +3,18 @@ const reviewResult = document.getElementById("reviewResult");
 const reviewList = document.getElementById("reviewList");
 const loadReviewsBtn = document.getElementById("loadReviewsBtn");
 
+const parseResponse = async (response) => {
+  if (window.AuthGuard?.parseJson) {
+    return window.AuthGuard.parseJson(response);
+  }
+
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result?.message || result?.error || "Request failed");
+  }
+  return result;
+};
+
 reviewForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -31,7 +43,7 @@ reviewForm.addEventListener("submit", async (e) => {
       body: JSON.stringify(payload),
     });
 
-    const result = await response.json();
+    const result = await parseResponse(response);
     reviewResult.textContent = JSON.stringify(result, null, 2);
 
     const reviewId = result?.data?.review?._id;
@@ -56,7 +68,7 @@ loadReviewsBtn.addEventListener("click", async () => {
     const response = await fetch(
       `/api/reviews?targetType=${targetType}&targetId=${targetId}`,
     );
-    const result = await response.json();
+    const result = await parseResponse(response);
 
     reviewResult.textContent = JSON.stringify(result, null, 2);
 

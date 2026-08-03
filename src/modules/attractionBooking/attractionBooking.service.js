@@ -163,3 +163,70 @@ export const cancelAttractionBooking = async (id, currentUser) => {
 
   return booking;
 };
+
+export const updateAttractionBookingStatus = async (
+  id,
+  payload,
+  currentUser,
+) => {
+  const booking = await AttractionBooking.findById(id);
+
+  if (!booking) {
+    throw new ApiError(404, "Attraction booking not found");
+  }
+
+  const isAdmin = currentUser.role === "admin";
+  const attraction = await Attraction.findById(booking.attraction);
+  const isProviderOwner =
+    currentUser.role === "provider" &&
+    attraction?.provider?.toString() === currentUser.userId.toString();
+
+  if (!isAdmin && !isProviderOwner) {
+    throw new ApiError(
+      403,
+      "You are not authorized to update this attraction booking status",
+    );
+  }
+
+  const nextStatus = payload.bookingStatus;
+  const currentStatus = booking.bookingStatus;
+
+  if (currentStatus === nextStatus) {
+    throw new ApiError(400, "Booking already has this status");
+  }
+
+  const allowedTransitions = {
+    pending: ["confirmed", "cancelled"],
+    confirmed: ["completed", "cancelled"],
+    completed: [],
+    cancelled: [],
+  };
+
+  if (!allowedTransitions[currentStatus]?.includes(nextStatus)) {
+    throw new ApiError(
+      400,
+      `Cannot change booking status from ${currentStatus} to ${nextStatus}`,
+    );
+  }
+
+  booking.bookingStatus = nextStatus;
+  await booking.save();
+
+  try {
+    const io = getIO();
+    io.emit("attraction-booking:status-updated", {
+      type: "attraction-booking",
+      bookingId: booking._id,
+      status: booking.bookingStatus,
+      userId: booking.user,
+      attractionId: booking.attraction,
+    });
+  } catch (error) {
+    console.error(
+      "Emit attraction-booking:status-updated failed:",
+      error.message,
+    );
+  }
+
+  return booking;
+};

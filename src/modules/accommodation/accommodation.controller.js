@@ -1,6 +1,7 @@
 import {
   createAccommodation,
   getAllAccommodations,
+  getManagedAccommodations,
   getAccommodationById,
   updateAccommodation,
   deleteAccommodation,
@@ -30,6 +31,23 @@ export const getAllAccommodationsHandler = async (req, res, next) => {
     return sendSuccess(res, {
       status: 200,
       message: "Get accommodations successfully",
+      data: {
+        items: result.items,
+      },
+      meta: result.meta,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getManagedAccommodationsHandler = async (req, res, next) => {
+  try {
+    const result = await getManagedAccommodations(req.user, req.query);
+
+    return sendSuccess(res, {
+      status: 200,
+      message: "Get managed accommodations successfully",
       data: {
         items: result.items,
       },

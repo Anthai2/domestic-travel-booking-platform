@@ -1,0 +1,34 @@
+<section class="card">
+  <h1>My Bookings</h1>
+  <p class="helper-text">See all your room bookings and attraction bookings here. Completed bookings can be reviewed directly.</p>
+
+  <div id="customerBookingList" class="grid"></div>
+</section>
+
+<div class="modal-backdrop" id="reviewBookingModalBackdrop">
+  <div class="card modal-card">
+    <div class="notification-panel-header">
+      <h3 id="reviewBookingModalTitle">Create Review</h3>
+      <button type="button" class="btn secondary btn-sm" id="closeReviewBookingModalBtn">Close</button>
+    </div>
+
+    <form id="reviewBookingForm" class="form">
+      <input type="hidden" id="reviewTargetType" />
+      <input type="hidden" id="reviewTargetId" />
+      <input type="hidden" id="reviewBookingType" />
+      <input type="hidden" id="reviewBookingId" />
+
+      <label>Rating</label>
+      <input type="number" id="reviewRating" min="1" max="5" required />
+
+      <label>Comment</label>
+      <input type="text" id="reviewComment" />
+
+      <button type="submit" class="btn">Submit Review</button>
+    </form>
+  </div>
+</div>
+
+<pre id="customerBookingResult"></pre>
+
+<script src="/js/my-bookings.js"></script>

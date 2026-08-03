@@ -9,6 +9,7 @@ import {
 import {
   createAttractionHandler,
   getAttractionsHandler,
+  getManagedAttractionsHandler,
   getAttractionByIdHandler,
   updateAttractionHandler,
   deleteAttractionHandler,
@@ -17,6 +18,12 @@ import {
 const router = express.Router();
 
 router.get("/", getAttractionsHandler);
+router.get(
+  "/my-attractions",
+  authMiddleware,
+  allowRoles("provider", "admin"),
+  getManagedAttractionsHandler,
+);
 router.get("/:id", getAttractionByIdHandler);
 
 router.post(

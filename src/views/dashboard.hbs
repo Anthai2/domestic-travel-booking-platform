@@ -1,0 +1,41 @@
+<section class="card">
+  <h1>Dashboard Overview</h1>
+  <p class="helper-text">Quick statistics and recent activities for
+    admin/provider.</p>
+
+  <div id="dashboardStatsGrid" class="grid"></div>
+</section>
+
+<section class="card" style="margin-top: 24px;">
+  <h2>Quick Actions</h2>
+  <div class="actions">
+    <a class="btn" href="/accommodations-demo">Manage Accommodations</a>
+    <a class="btn secondary" href="/room-types-demo">Manage Room Types</a>
+    <a class="btn secondary" href="/attractions-demo">Manage Attractions</a>
+    <a class="btn secondary" href="/reviews-demo">View Reviews</a>
+  </div>
+</section>
+
+<section class="card" style="margin-top: 24px;">
+  <h2>Recent Accommodations</h2>
+  <div id="recentAccommodationsList" class="grid"></div>
+</section>
+
+<section class="card" style="margin-top: 24px;">
+  <h2>Recent Attractions</h2>
+  <div id="recentAttractionsList" class="grid"></div>
+</section>
+
+<section class="card" style="margin-top: 24px;">
+  <h2>Recent Room Bookings</h2>
+  <div id="recentRoomBookingsList" class="grid"></div>
+</section>
+
+<section class="card" style="margin-top: 24px;">
+  <h2>Recent Attraction Bookings</h2>
+  <div id="recentAttractionBookingsList" class="grid"></div>
+</section>
+
+<pre id="dashboardResult"></pre>
+
+<script src="/js/dashboard.js"></script>

@@ -1,6 +1,7 @@
 import {
   createAttraction,
   getAttractions,
+  getManagedAttractions,
   updateAttraction,
   deleteAttraction,
 } from "./attraction.service.js";
@@ -27,6 +28,21 @@ export const getAttractionsHandler = async (req, res, next) => {
     return sendSuccess(res, {
       status: 200,
       message: "Get attractions successfully",
+      data: { items: result.items },
+      meta: result.meta,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getManagedAttractionsHandler = async (req, res, next) => {
+  try {
+    const result = await getManagedAttractions(req.user, req.query);
+
+    return sendSuccess(res, {
+      status: 200,
+      message: "Get managed attractions successfully",
       data: { items: result.items },
       meta: result.meta,
     });

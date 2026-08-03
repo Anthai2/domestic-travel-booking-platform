@@ -1,5 +1,6 @@
 import Booking from "./booking.model.js";
 import RoomType from "../roomType/roomType.model.js";
+import Accommodation from "../accommodation/accommodation.model.js";
 import ApiError from "../../utils/ApiError.js";
 import { getIO } from "../../config/socket.js";
 
@@ -102,6 +103,60 @@ export const getMyBookings = async (currentUser, queryParams) => {
   };
 };
 
+export const getAllBookings = async (currentUser, queryParams) => {
+  if (!["admin", "provider"].includes(currentUser.role)) {
+    throw new ApiError(403, "You are not authorized to view booking list");
+  }
+
+  const { page = 1, limit = 10, bookingStatus } = queryParams;
+
+  const pageNumber = Math.max(Number(page) || 1, 1);
+  const limitNumber = Math.max(Number(limit) || 10, 1);
+  const skip = (pageNumber - 1) * limitNumber;
+
+  const filter = {};
+
+  if (bookingStatus) {
+    filter.bookingStatus = bookingStatus;
+  }
+
+  const [items, total] = await Promise.all([
+    Booking.find(filter)
+      .populate("accommodation", "name city province provider")
+      .populate("roomType", "name pricePerNight capacity")
+      .populate("user", "fullName email role")
+      .sort("-createdAt")
+      .skip(skip)
+      .limit(limitNumber),
+    Booking.countDocuments(filter),
+  ]);
+
+  const normalizedItems = items.filter((item) => {
+    if (currentUser.role === "admin") {
+      return true;
+    }
+
+    if (!item.accommodation) {
+      return false;
+    }
+
+    return (
+      item.accommodation?.provider?.toString?.() ===
+      currentUser.userId.toString()
+    );
+  });
+
+  return {
+    items: normalizedItems,
+    meta: {
+      page: pageNumber,
+      limit: limitNumber,
+      total: normalizedItems.length,
+      totalPages: Math.ceil(normalizedItems.length / limitNumber) || 1,
+    },
+  };
+};
+
 export const getBookingById = async (id, currentUser) => {
   const booking = await Booking.findById(id)
     .populate("accommodation", "name city province")
@@ -114,8 +169,11 @@ export const getBookingById = async (id, currentUser) => {
 
   const isOwner = booking.user._id.toString() === currentUser.userId.toString();
   const isAdmin = currentUser.role === "admin";
+  const isProviderOwner =
+    currentUser.role === "provider" &&
+    booking.accommodation?.provider?.toString?.() === currentUser.userId.toString();
 
-  if (!isOwner && !isAdmin) {
+  if (!isOwner && !isAdmin && !isProviderOwner) {
     throw new ApiError(403, "You are not authorized to view this booking");
   }
 
@@ -172,8 +230,19 @@ export const updateBookingStatus = async (id, payload, currentUser) => {
   }
 
   const isAdmin = currentUser.role === "admin";
-  if (!isAdmin) {
-    throw new ApiError(403, "You are not authorized to update booking status");
+  let isProviderOwner = false;
+
+  if (currentUser.role === "provider") {
+    const accommodation = await Accommodation.findById(booking.accommodation);
+    isProviderOwner =
+      accommodation?.provider?.toString() === currentUser.userId.toString();
+  }
+
+  if (!isAdmin && !isProviderOwner) {
+    throw new ApiError(
+      403,
+      "You are not authorized to update booking status",
+    );
   }
 
   if (booking.bookingStatus === "cancelled") {

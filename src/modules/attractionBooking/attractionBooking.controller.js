@@ -3,6 +3,7 @@ import {
   getMyAttractionBookings,
   getAttractionBookingById,
   cancelAttractionBooking,
+  updateAttractionBookingStatus,
 } from "./attractionBooking.service.js";
 import { sendSuccess } from "../../utils/response.js";
 
@@ -56,6 +57,24 @@ export const cancelAttractionBookingHandler = async (req, res, next) => {
     return sendSuccess(res, {
       status: 200,
       message: "Cancel attraction booking successfully",
+      data: { booking },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateAttractionBookingStatusHandler = async (req, res, next) => {
+  try {
+    const booking = await updateAttractionBookingStatus(
+      req.params.id,
+      req.body,
+      req.user,
+    );
+
+    return sendSuccess(res, {
+      status: 200,
+      message: "Update attraction booking status successfully",
       data: { booking },
     });
   } catch (error) {

@@ -18,7 +18,10 @@
         </div>
 
         <nav class="sidebar-nav">
-          <a href="/" data-role-link="admin,provider,customer">Dashboard</a>
+          <a
+            href="/dashboard-demo"
+            data-role-link="admin,provider"
+          >Dashboard</a>
           <a href="/register-demo" data-role-link="admin">Register</a>
           <a href="/login-demo" data-auth-link="guest">Login</a>
           {{! <a href="/upload-demo" data-role-link="admin,provider">Upload</a> }}
@@ -28,21 +31,22 @@
           >Profile</a>
           <a
             href="/accommodations-demo"
-            data-role-link="admin,provider"
+            data-role-link="admin,provider,customer"
           >Accommodations</a>
           <a href="/room-types-demo" data-role-link="admin,provider">Room Types</a>
-          <a
-            href="/bookings-demo"
-            data-role-link="admin,provider,customer"
-          >Bookings</a>
+          <a href="/list-bookings-demo" data-role-link="admin,provider">
+            Room Bookings
+          </a>
           <a
             href="/attractions-demo"
-            data-role-link="admin,customer"
+            data-role-link="admin,provider,customer"
           >Attractions</a>
-          <a
-            href="/attraction-bookings-demo"
-            data-role-link="admin,customer"
-          >Attraction Bookings</a>
+          <a href="/attraction-bookings-demo" data-role-link="admin,provider">
+            Attraction Bookings
+          </a>
+          <a href="/my-bookings-demo" data-role-link="customer">
+            My Bookings
+          </a>
           <a
             href="/reviews-demo"
             data-role-link="admin,provider,customer"
@@ -103,5 +107,6 @@
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
     <script src="/js/socket-client.js"></script>
     <script src="/js/dashboard-common.js"></script>
+    <script src="/js/auth-guard.js"></script>
   </body>
 </html>

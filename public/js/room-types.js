@@ -15,6 +15,18 @@ const setRoomTypeResult = (value) => {
   }
 };
 
+const parseResponse = async (response) => {
+  if (window.AuthGuard?.parseJson) {
+    return window.AuthGuard.parseJson(response);
+  }
+
+        const result = await parseResponse(response);
+  if (!response.ok) {
+    throw new Error(result?.message || result?.error || "Request failed");
+  }
+  return result;
+};
+
 const getRoomTypeCardHtml = (item) => {
   const imageSrc = item.images?.[0] || "/uploads/images/a.webp";
   return `
@@ -41,7 +53,7 @@ const bindRoomTypeActions = () => {
     btn.addEventListener("click", async () => {
       const id = btn.dataset.id;
       const response = await fetch(`/api/room-types/${id}`);
-      const result = await response.json();
+      const result = await parseResponse(response);
       const roomType = result?.data?.roomType;
 
       if (!roomType) return;
@@ -84,7 +96,7 @@ const bindRoomTypeActions = () => {
         },
       });
 
-      const result = await response.json();
+      const result = await parseResponse(response);
       setRoomTypeResult(JSON.stringify(result, null, 2));
       loadRoomTypes();
     });
@@ -140,7 +152,7 @@ const loadAccommodationOptions = async () => {
       },
     });
 
-    const result = await response.json();
+    const result = await parseResponse(response);
     const currentUser = JSON.parse(
       localStorage.getItem("currentUser") || "null",
     );
@@ -195,7 +207,7 @@ const loadRoomTypes = async () => {
     const response = await fetch("/api/room-types?page=1&limit=10", {
       cache: "no-store",
     });
-    const result = await response.json();
+        const result = await parseResponse(response);
 
     setRoomTypeResult(JSON.stringify(result, null, 2));
 
@@ -262,7 +274,7 @@ roomTypeForm.addEventListener("submit", async (e) => {
       },
     );
 
-    const result = await response.json();
+      const result = await parseResponse(response);
     setRoomTypeResult(JSON.stringify(result, null, 2));
 
     const roomTypeId = result?.data?.roomType?._id;

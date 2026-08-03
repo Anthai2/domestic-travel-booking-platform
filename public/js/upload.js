@@ -5,6 +5,18 @@ const copyUploadPathBtn = document.getElementById("copyUploadPathBtn");
 const saveUploadPathBtn = document.getElementById("saveUploadPathBtn");
 let latestPath = "";
 
+const parseResponse = async (response) => {
+  if (window.AuthGuard?.parseJson) {
+    return window.AuthGuard.parseJson(response);
+  }
+
+  const result = await response.json();
+  if (!response.ok) {
+    throw new Error(result?.message || result?.error || "Request failed");
+  }
+  return result;
+};
+
 if (copyUploadPathBtn) {
   copyUploadPathBtn.addEventListener("click", async () => {
     if (!latestPath) {
@@ -57,7 +69,7 @@ uploadForm.addEventListener("submit", async (e) => {
       body: formData,
     });
 
-    const result = await response.json();
+    const result = await parseResponse(response);
     uploadResult.textContent = JSON.stringify(result, null, 2);
 
     const path = result?.data?.file?.path;

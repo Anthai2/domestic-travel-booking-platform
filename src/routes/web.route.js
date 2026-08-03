@@ -3,7 +3,11 @@ import express from "express";
 const router = express.Router();
 
 router.get("/", (req, res) => {
-  res.render("home", {
+  res.redirect("/login-demo");
+});
+
+router.get("/dashboard-demo", (req, res) => {
+  res.render("dashboard", {
     title: "Dashboard",
     layout: "dashboard",
   });
@@ -52,8 +56,22 @@ router.get("/room-types-demo", (req, res) => {
 });
 
 router.get("/bookings-demo", (req, res) => {
-  res.render("booking", {
-    title: "Room Booking Management",
+  res.render("create-booking", {
+    title: "Create Room Booking",
+    layout: "dashboard",
+  });
+});
+
+router.get("/list-bookings-demo", (req, res) => {
+  res.render("list-bookings", {
+    title: "Manage Room Bookings",
+    layout: "dashboard",
+  });
+});
+
+router.get("/my-bookings-demo", (req, res) => {
+  res.render("my-bookings", {
+    title: "My Bookings",
     layout: "dashboard",
   });
 });
