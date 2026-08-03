@@ -1,0 +1,53 @@
+<section class="card">
+  <h1>Attraction Bookings</h1>
+  <p>Customers can create attraction bookings. Admin can update booking status.</p>
+
+  <form id="attractionBookingForm" class="form">
+    <label>Attraction ID</label>
+    <input type="text" id="attractionId" />
+
+    <label>Use Date</label>
+    <input type="date" id="useDate" required />
+
+    <label>Quantity</label>
+    <input type="number" id="quantity" min="1" required />
+
+    <label>Note</label>
+    <input type="text" id="note" />
+
+    <button type="button" class="btn secondary" id="useAttractionIdBtn">Use Last
+      Attraction ID</button>
+    <button type="submit" class="btn">Create Attraction Booking</button>
+  </form>
+
+  <div class="actions">
+    <button id="loadAttractionBookingsBtn" class="btn">Load My Attraction
+      Bookings</button>
+  </div>
+
+  <section class="card booking-status-panel" id="attractionBookingStatusPanel">
+    <h3>Update Attraction Booking Status</h3>
+    <p class="helper-text">Admin/provider can update attraction booking status
+      directly from the booking cards. The selected booking ID will be filled
+      automatically.</p>
+
+    <form id="attractionBookingStatusForm" class="form">
+      <label for="statusAttractionBookingId">Selected Booking ID</label>
+      <select id="statusAttractionBookingId">
+        <option value="">Select attraction booking</option>
+      </select>
+
+      <label for="attractionBookingStatus">Status</label>
+      <select id="attractionBookingStatus">
+        <option value="confirmed">Confirmed</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+      <button type="submit" class="btn">Update Status</button>
+    </form>
+  </section>
+
+  <div id="attractionBookingList" class="grid"></div>
+</section>
+
+<script src="/js/attraction-bookings.js"></script>

@@ -1,0 +1,76 @@
+<section class="card">
+  <h1>Attractions</h1>
+  <div class="actions">
+    <button id="openAttractionModalBtn" class="btn" type="button">Add Attraction</button>
+  </div>
+  <div id="attractionList" class="grid"></div>
+</section>
+
+<div class="modal-backdrop" id="attractionBookingModalBackdrop">
+  <div class="card modal-card">
+    <div class="notification-panel-header">
+      <h3 id="attractionBookingModalTitle">Book Attraction</h3>
+      <button type="button" class="btn secondary btn-sm" id="closeAttractionBookingModalBtn">Close</button>
+    </div>
+
+    <form id="attractionBookingFormInline" class="form">
+      <input type="hidden" id="bookingAttractionId" />
+
+      <label>Use Date</label>
+      <input type="date" id="bookingUseDate" required />
+
+      <label>Quantity</label>
+      <input type="number" id="bookingAttractionQuantity" min="1" required />
+
+      <label>Note</label>
+      <input type="text" id="bookingAttractionNote" />
+
+      <button type="submit" class="btn">Book Attraction</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="attractionModalBackdrop">
+  <div class="card modal-card">
+    <div class="notification-panel-header">
+      <h3 id="attractionModalTitle">Create Attraction</h3>
+      <button type="button" class="btn secondary btn-sm" id="closeAttractionModalBtn">Close</button>
+    </div>
+
+    <form id="attractionForm" class="form">
+      <label>Name</label>
+      <input type="text" id="name" required />
+
+      <label>Description</label>
+      <input type="text" id="description" required />
+
+      <label>Address</label>
+      <input type="text" id="address" required />
+
+      <label>City</label>
+      <input type="text" id="city" required />
+
+      <label>Province</label>
+      <input type="text" id="province" required />
+
+      <label>Price</label>
+      <input type="number" id="price" required />
+
+      <label>Quantity</label>
+      <input type="number" id="quantity" required />
+
+      <label>Images (comma separated)</label>
+      <input type="text" id="images" placeholder="/uploads/images/a.webp" />
+
+      <label>Category</label>
+      <input type="text" id="category" />
+
+      <label>Opening Hours</label>
+      <input type="text" id="openingHours" />
+
+      <button type="submit" class="btn">Create Attraction</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/attractions.js"></script>
