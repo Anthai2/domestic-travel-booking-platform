@@ -14,9 +14,21 @@ const errorMiddleware = (err, req, res) => {
   const status = err.statusCode || 500;
   const message = err.message || "Internal Server Error";
 
+  const isApiRequest = req.originalUrl?.startsWith("/api/");
+  const errors = err.errors;
+
+  if (isApiRequest) {
+    return sendError(res, {
+      status,
+      message,
+      errors,
+    });
+  }
+
   return sendError(res, {
     status,
     message,
+    errors,
   });
 };
 
